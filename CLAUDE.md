@@ -43,8 +43,17 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Na stronie tylko: miasto, dzielnica (może być pusta, np. Ząbki), ulica. Bez metrażu, opisów, nazwisk i numerów lokali.
 - Pliki: `assets/sesje/<folder>/NN.webp` (1920 px, q80) i `NN-m.webp` (800 px, q74); kolejność = kolejność w galerii, `01` to okładka.
 - Kafelki generuje `main.js` z listy `SESJE` (najnowsza na górze; pierwsza = duży kafelek). Pierwsze 6 widać od razu, reszta pod przyciskiem „Pokaż wszystkie sesje”. W `index.html` nic nie trzeba dopisywać.
-- Nowa sesja jednym poleceniem: `python3 narzedzia/dodaj-sesje.py <folder-ze-zdjeciami> --folder <nazwa> --miasto Warszawa --dzielnica Mokotów --ulica "ul. Puławska"` (konwertuje zdjęcia i dopisuje sesję do listy).
+- Na PC użytkownika NIE MA Pythona (tylko atrapy ze Sklepu Windows) — nie instalować, nie szukać. Konwersja przez ffmpeg z Shutter Encodera: `C:\Program Files\Shutter Encoder\Library\ffmpeg.exe` (ma libwebp). Node jest (`node --check main.js` do sprawdzenia składni).
+- Nowa sesja krok po kroku (PowerShell):
+  1. Adres (miasto, dzielnica, ulica) z karty sesji w Notion (baza „Sesje HM”), np. „Butrymów 24DB1, Marki” → Marki, bez dzielnicy, ul. Butrymów.
+  2. Obejrzeć kadry (arkusz miniatur), odrzucić znaki wodne i duplikaty, ustalić kolejność: okładka = najmocniejsze wnętrze, front/budynek na końcu. Nazwy plików w źródle nie wyznaczają kolejności.
+  3. Folder `assets/sesje/<miasto-ulica>` (małe litery, bez polskich znaków, np. `marki-butrymow`), dla każdego zdjęcia w ustalonej kolejności (NN = 01, 02, …):
+     `& $ff -y -i <źródło> -vf "scale='min(1920,iw)':-2:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 NN.webp`
+     `& $ff -y -i <źródło> -vf "scale='min(800,iw)':-2:flags=lanczos" -c:v libwebp -quality 74 -compression_level 6 NN-m.webp`
+  4. Dopisać wiersz NA GÓRZE listy `SESJE` w `main.js` (`folder`, `miasto`, `dzielnica`, `ulica`, `zdjec`), `node --check main.js`, commit + push, sprawdzić `assets/sesje/<folder>/01.webp` na pages.dev.
+- `narzedzia/dodaj-sesje.py` robi to samo (dla komputera z Pythonem i Pillow); sortuje pliki po nazwie jako tekst, więc przy nazwach 5.jpg, 10.jpg kolejność wyjdzie zła.
 - Pomijać kadry ze znakiem wodnym (Fotello, gwiazdka AI) i duplikaty.
+- Klon repo w folderze o długiej ścieżce: `git -c core.longpaths=true clone …`. Commity jako `Claude <noreply@anthropic.com>` (jak dotychczasowa historia).
 
 ## Galeria (homemotion.pl/galeria)
 - Portfolio bez opisów, dwie zakładki: Home Motion (`#home-motion`) i drones.dk (`#drones-dk`). Okna o dowolnym rozmiarze i kadrze, na telefonie jedno pod drugim; klik otwiera podgląd.
