@@ -45,6 +45,7 @@ const KONTAKT = {
   // NOWA SESJA: wrzuć zdjęcia do assets/sesje/<folder>/ i dopisz linijkę NA GÓRZE listy (najnowsza pierwsza).
   // dzielnica może być pusta ("") — np. dla Ząbek, Marek.
   const SESJE = [
+    { folder: "marki-butrymow",  miasto: "Marki",    dzielnica: "",            ulica: "ul. Butrymów",       zdjec: 13 },
     { folder: "warszawski-swit", miasto: "Warszawa", dzielnica: "Targówek",   ulica: "ul. Warszawski Świt", zdjec: 14 },
     { folder: "polna",           miasto: "Warszawa", dzielnica: "Śródmieście", ulica: "ul. Polna",          zdjec: 10 },
     { folder: "skrajna",         miasto: "Ząbki",    dzielnica: "",            ulica: "ul. Skrajna",        zdjec: 4 },
