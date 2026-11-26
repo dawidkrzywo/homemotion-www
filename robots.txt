@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /narzedzia/
+
+Sitemap: https://www.homemotion.pl/sitemap.xml

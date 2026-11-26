@@ -15,6 +15,12 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Poczta `biuro@homemotion.pl` jest na LH.pl (MX mail21.lh.pl, SPF, DKIM, DMARC, CNAME mail/imap/smtp/pop3, SRV autodiscover). Tych wpisów NIE zmieniać.
 - Hosting LH.pl (Mango 30 GB) opłacony do 2027-01-26; plan: przenieść pocztę i zrezygnować.
 
+## Google (SEO, Search Console)
+- Search Console: usługa typu „Domena” `homemotion.pl`, weryfikacja rekordem TXT `google-site-verification=…` w DNS LH.pl (osobny rekord obok SPF, nie ruszać).
+- `sitemap.xml` (strona główna + `/galeria/`), `robots.txt` (blokuje `/narzedzia/`, wskazuje sitemap). Nowa podstrona = dopisać ją do `sitemap.xml`.
+- Każda podstrona ma `<link rel="canonical">` i `og:url` z adresem na `https://www.homemotion.pl/…`.
+- `_headers` (Cloudflare Pages): `X-Robots-Tag: noindex` dla `homemotion-www.pages.dev` i podglądów gałęzi, żeby adres testowy nie trafiał do Google.
+
 ## Treść
 - Telefon, e-mail i Instagram: w `main.js` (obiekt `KONTAKT`), podmienia się na całej stronie. Telefon: +48 608 590 939. Instagram: https://www.instagram.com/homemotion.pl/ (linki z atrybutem `data-instagram`).
 - Nagłówek (wariant 2 z planszy Design): menu Realizacje / Usługi / Jak pracuję, kreska, ikona Instagrama, słuchawka + numer bez +48 (`data-phone-short`), pomarańczowy przycisk „Umów sesję” → #kontakt. Na telefonie zostaje logo + Instagram (dzwonienie jest w dolnym pasku).

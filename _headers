@@ -1,0 +1,7 @@
+# Adresy testowe Cloudflare (homemotion-www.pages.dev i podglądy gałęzi) nie trafiają do Google.
+# Produkcja www.homemotion.pl nie jest tym objęta.
+https://homemotion-www.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.homemotion-www.pages.dev/*
+  X-Robots-Tag: noindex
