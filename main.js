@@ -140,6 +140,7 @@ const KONTAKT = {
       form.reset();
       note.textContent = "Dzięki! Zapytanie dotarło, oddzwonię jeszcze dziś.";
     } catch (err) {
+      console.warn("Formularz: wysyłka nie powiodła się —", err.message);
       const body = Object.entries(dane).map(([k, v]) => `${k}: ${v}`).join("\n");
       location.href = `mailto:${FORM_ADRES}?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(body)}`;
       note.textContent = "Nie udało się wysłać automatycznie, więc otworzyłem twoją pocztę z gotową wiadomością. Wystarczy ją wysłać albo zadzwonić.";
