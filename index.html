@@ -161,6 +161,13 @@
 
       <form class="quote" id="quote">
         <h3>Albo zostaw szczegóły, odezwę się z terminem</h3>
+        <fieldset>
+          <legend>Kim jesteś</legend>
+          <label class="chk"><input type="radio" name="kto" value="Agent / biuro nieruchomości" checked> Agent / biuro</label>
+          <label class="chk"><input type="radio" name="kto" value="Właściciel"> Właściciel</label>
+          <label class="chk"><input type="radio" name="kto" value="Firma / deweloper"> Firma / deweloper</label>
+        </fieldset>
+        <label>Imię<input name="imie" required autocomplete="given-name"></label>
         <label>Adres lub okolica<input name="adres" required autocomplete="street-address"></label>
         <label>Metraż<input name="metraz" inputmode="numeric" placeholder="np. 54 m²"></label>
         <fieldset>
@@ -170,7 +177,9 @@
           <label class="chk"><input type="checkbox" name="zakres" value="Dron"> Dron</label>
           <label class="chk"><input type="checkbox" name="zakres" value="FPV"> Przelot FPV</label>
         </fieldset>
-        <label>Twój telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+        <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+        <label>E-mail <span class="opt">(opcjonalnie)</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="hp" aria-hidden="true">Nie wypełniaj<input name="_honey" tabindex="-1" autocomplete="off"></label>
         <button class="btn btn-primary" type="submit">Wyślij zapytanie</button>
         <p class="form-note" role="status" aria-live="polite"></p>
       </form>

@@ -105,14 +105,46 @@ const KONTAKT = {
   });
   lb.addEventListener("close", () => { lbImg.removeAttribute("src"); });
 
-  // Formularz: na razie otwiera maila z wypełnioną treścią (bez serwera)
+  // Formularz: wysyła zapytanie prosto na skrzynkę (FormSubmit, bez własnego serwera).
+  // Gdy wysyłka się nie uda, otwiera pocztę klienta z gotową wiadomością.
+  const FORM_ADRES = "biuro@homemotion.pl";
   const form = document.getElementById("quote");
-  form.addEventListener("submit", e => {
+  const note = form.querySelector(".form-note");
+  const przycisk = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(form);
+    if (d.get("_honey")) return; // bot
     const zakres = d.getAll("zakres").join(", ") || "do ustalenia";
-    const body = `Adres: ${d.get("adres")}\nMetraż: ${d.get("metraz") || "-"}\nZakres: ${zakres}\nTelefon: ${d.get("telefon")}`;
-    location.href = `mailto:${KONTAKT.email}?subject=${encodeURIComponent("Sesja: " + d.get("adres"))}&body=${encodeURIComponent(body)}`;
-    form.querySelector(".form-note").textContent = "Otworzyłem twoją pocztę z gotową wiadomością. Wystarczy ją wysłać.";
+    const dane = {
+      "Kto": d.get("kto"),
+      "Imię": d.get("imie"),
+      "Adres": d.get("adres"),
+      "Metraż": d.get("metraz") || "-",
+      "Zakres": zakres,
+      "Telefon": d.get("telefon"),
+      "E-mail": d.get("email") || "-",
+      "Źródło": location.href + (document.referrer ? " (wejście z: " + document.referrer + ")" : ""),
+    };
+    const temat = `Zapytanie ze strony: ${d.get("imie")}, ${d.get("adres")}`;
+    przycisk.disabled = true;
+    note.textContent = "Wysyłam…";
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${FORM_ADRES}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ ...dane, _subject: temat, _template: "table", _replyto: d.get("email") || undefined }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+      form.reset();
+      note.textContent = "Dzięki! Zapytanie dotarło, oddzwonię jeszcze dziś.";
+    } catch (err) {
+      const body = Object.entries(dane).map(([k, v]) => `${k}: ${v}`).join("\n");
+      location.href = `mailto:${FORM_ADRES}?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(body)}`;
+      note.textContent = "Nie udało się wysłać automatycznie, więc otworzyłem twoją pocztę z gotową wiadomością. Wystarczy ją wysłać albo zadzwonić.";
+    } finally {
+      przycisk.disabled = false;
+    }
   });
 })();
