@@ -111,6 +111,14 @@ const KONTAKT = {
   const form = document.getElementById("quote");
   const note = form.querySelector(".form-note");
   const przycisk = form.querySelector("button[type=submit]");
+  const okno = document.getElementById("wyslano");
+  okno.querySelector("[data-ok-close]").addEventListener("click", () => okno.close());
+  okno.addEventListener("click", e => { // klik w tło (poza okienkiem) zamyka
+    const r = okno.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) okno.close();
+  });
+  // podgląd popupu bez wysyłania: homemotion.pl/#test-popup
+  if (location.hash === "#test-popup") okno.showModal();
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(form);
@@ -139,6 +147,7 @@ const KONTAKT = {
       if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
       form.reset();
       note.textContent = "Dzięki! Zapytanie dotarło, oddzwonię jeszcze dziś.";
+      okno.showModal();
     } catch (err) {
       console.warn("Formularz: wysyłka nie powiodła się —", err.message);
       const body = Object.entries(dane).map(([k, v]) => `${k}: ${v}`).join("\n");

@@ -279,6 +279,25 @@ section:not(.hero):not(.facts) { padding: clamp(72px, 10vw, 128px) var(--gutter)
 .quote .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .quote { position: relative; }
 .quote .btn[disabled] { opacity: .6; cursor: wait; }
+/* Popup: zgłoszenie wysłane */
+.ok { border: 0; border-radius: 12px; padding: 36px 32px 28px; width: min(92vw, 400px); text-align: center; color: var(--ink); background: #fff; box-shadow: 0 24px 60px rgba(18,27,46,.35); }
+.ok::backdrop { background: rgba(18,27,46,.6); backdrop-filter: blur(3px); }
+.ok[open] { animation: ok-in .35s cubic-bezier(.2,.9,.3,1.2); }
+.ok h3 { margin: 18px 0 8px; font: 800 24px var(--f-head); }
+.ok p { margin: 0 0 22px; color: var(--slate); line-height: 1.5; }
+.ok-ico { width: 84px; height: 84px; display: block; margin: 0 auto; }
+.ok-circle { stroke: var(--window); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; }
+.ok-check { stroke: var(--night); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 36; stroke-dashoffset: 36; }
+.ok[open] .ok-circle { animation: ok-draw .6s ease-out .15s forwards, ok-fill .3s ease-out .7s forwards; }
+.ok[open] .ok-check { animation: ok-draw .35s ease-out .8s forwards; }
+@keyframes ok-in { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ok-draw { to { stroke-dashoffset: 0; } }
+@keyframes ok-fill { to { fill: var(--window); } }
+@media (prefers-reduced-motion: reduce) {
+  .ok[open], .ok[open] .ok-circle, .ok[open] .ok-check { animation: none; }
+  .ok-circle, .ok-check { stroke-dashoffset: 0; }
+  .ok-circle { fill: var(--window); }
+}
 .form-note { margin: 0; font-size: 14px; color: var(--slate); min-height: 1em; }
 
 .foot { display: flex; justify-content: space-between; padding: 22px var(--gutter); font-size: 14px; color: var(--slate); }
