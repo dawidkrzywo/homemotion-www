@@ -21,6 +21,8 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Każda podstrona ma `<link rel="canonical">` i `og:url` z adresem na `https://www.homemotion.pl/…`.
 - `_headers` (Cloudflare Pages): `X-Robots-Tag: noindex` dla `homemotion-www.pages.dev` i podglądów gałęzi, żeby adres testowy nie trafiał do Google.
 
+- Analityka: Cloudflare Web Analytics włączona w panelu Pages (03.12.2026), skrypt wstrzykuje Cloudflare, bez ciasteczek i bez banera zgód. Nie dodawać ręcznie drugiego skryptu.
+
 ## Treść
 - Telefon, e-mail i Instagram: w `main.js` (obiekt `KONTAKT`), podmienia się na całej stronie. Telefon: +48 608 590 939. E-mail: biuro@homemotion.pl (kontakt@ nie istnieje). Formularz wysyła przez FormSubmit (aktywowany) na biuro@, po sukcesie popup `#wyslano` (podgląd: `/#test-popup`). Instagram: https://www.instagram.com/homemotion.pl/ (linki z atrybutem `data-instagram`).
 - Nagłówek (wariant 2 z planszy Design): menu Realizacje / Usługi / Jak pracuję, kreska, ikona Instagrama, słuchawka + numer bez +48 (`data-phone-short`), pomarańczowy przycisk „Umów sesję” → #kontakt. Na telefonie zostaje logo + Instagram (dzwonienie jest w dolnym pasku).
