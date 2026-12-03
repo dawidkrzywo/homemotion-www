@@ -17,7 +17,10 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 
 ## Google (SEO, Search Console)
 - Search Console: usługa typu „Domena” `homemotion.pl`, weryfikacja rekordem TXT `google-site-verification=…` w DNS LH.pl (osobny rekord obok SPF, nie ruszać).
-- `sitemap.xml` (strona główna + `/galeria/`), `robots.txt` (blokuje `/narzedzia/`, wskazuje sitemap). Nowa podstrona = dopisać ją do `sitemap.xml`.
+- `sitemap.xml` (wszystkie podstrony), `robots.txt` (blokuje `/narzedzia/`, wskazuje sitemap). Nowa podstrona = dopisać ją do `sitemap.xml`.
+- Podstrony pod frazy (03.12.2026): `/fotografia-nieruchomosci/`, `/film-nieruchomosci/`, `/zdjecia-z-drona-nieruchomosci/`, `/przelot-fpv/`, `/film-dzialki/`, `/dla-biur-nieruchomosci/`, `/poradnik/przygotowanie-mieszkania-do-sesji/`. Każda: własny title/description, H1 z frazą, FAQ, dane strukturalne (Service + FAQPage + BreadcrumbList; poradnik: Article), linki do pozostałych. Klasa `body.podstrona`, style na końcu `styles.css`; `main.js` na podstronach podmienia tylko kontakt (dalej `return`, bo nie ma `.hero`).
+- Strona główna: JSON-LD `ProfessionalService` (`@id` …/#firma, telefon, e-mail, obszar, pakiety), `WebSite`, `FAQPage`; sekcja `#pytania` (FAQ) przed kontaktem; duża stopka z usługami i miejscowościami (ta sama na podstronach — zmiana w stopce = we wszystkich plikach).
+- Mapa fraz i plan działań poza stroną: `narzedzia/seo-frazy.md`. Nowy poradnik = `poradnik/<slug>/index.html` (skopiować istniejący), sitemap, link w stopce.
 - Każda podstrona ma `<link rel="canonical">` i `og:url` z adresem na `https://www.homemotion.pl/…`.
 - `_headers` (Cloudflare Pages): `X-Robots-Tag: noindex` dla `homemotion-www.pages.dev` i podglądów gałęzi, żeby adres testowy nie trafiał do Google.
 

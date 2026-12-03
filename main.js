@@ -14,6 +14,9 @@ const KONTAKT = {
   document.querySelectorAll("[data-phone-short]").forEach(a => { a.href = tel; a.setAttribute("aria-label", "Zadzwoń: " + krotki); const s = a.querySelector("span"); if (s) s.textContent = krotki; });
   document.querySelectorAll("[data-instagram]").forEach(a => { a.href = KONTAKT.instagram; });
 
+  // Podstrony usług (np. /fotografia-nieruchomosci/) nie mają filmu, galerii ani formularza: dalej tylko strona główna.
+  if (!document.querySelector(".hero")) return;
+
   // Nagłówek: przezroczysty nad filmem, pełny po przewinięciu
   const top = document.querySelector(".top");
   const hero = document.querySelector(".hero");
@@ -58,7 +61,7 @@ const KONTAKT = {
     const okl = `assets/sesje/${s.folder}/01`;
     return `<li class="w${i === 0 ? " w-feature" : ""}"${i >= NA_START ? " hidden" : ""}>
       <button class="w-open" type="button" data-i="${i}" aria-label="Galeria: ${tytul(s)}, ${s.zdjec} zdjęć">
-        <img src="${okl}-m.webp" srcset="${okl}-m.webp 800w, ${okl}.webp 1920w" sizes="${i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"}" alt="" loading="lazy" decoding="async">
+        <img src="${okl}-m.webp" srcset="${okl}-m.webp 800w, ${okl}.webp 1920w" sizes="${i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"}" alt="Zdjęcie nieruchomości: ${tytul(s)}" loading="lazy" decoding="async">
         <span class="w-cap"><span class="w-loc">${miejsce(s)}</span><strong>${s.ulica}</strong></span>
       </button>
     </li>`;
