@@ -1,7 +1,7 @@
 // Dane kontaktowe w jednym miejscu — zmiana tutaj podmienia numer na całej stronie.
 const KONTAKT = {
   telefon: "+48 608 590 939",
-  email: "kontakt@homemotion.pl",
+  email: "biuro@homemotion.pl",
   instagram: "https://www.instagram.com/homemotion.pl/",
 };
 
