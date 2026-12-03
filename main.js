@@ -119,6 +119,14 @@ const KONTAKT = {
   });
   // podgląd popupu bez wysyłania: homemotion.pl/#test-popup
   if (location.hash === "#test-popup") okno.showModal();
+  // Przycisk pakietu: zaznacza pakiet i pasujący zakres w formularzu, potem przewija do kontaktu
+  const ZAKRES = { Start: ["Zdjęcia"], Promocja: ["Zdjęcia", "Film", "Dron"], Premium: ["Zdjęcia", "Film", "Dron", "FPV"] };
+  document.querySelectorAll("[data-pakiet]").forEach(a => a.addEventListener("click", () => {
+    const p = a.dataset.pakiet;
+    const r = form.querySelector(`input[name=pakiet][value="${p}"]`);
+    if (r) r.checked = true;
+    form.querySelectorAll("input[name=zakres]").forEach(c => { c.checked = (ZAKRES[p] || []).includes(c.value); });
+  }));
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(form);
@@ -126,6 +134,7 @@ const KONTAKT = {
     const zakres = d.getAll("zakres").join(", ") || "do ustalenia";
     const dane = {
       "Kto": d.get("kto"),
+      "Pakiet": d.get("pakiet") || "Do ustalenia",
       "Imię": d.get("imie"),
       "Adres": d.get("adres"),
       "Metraż": d.get("metraz") || "-",

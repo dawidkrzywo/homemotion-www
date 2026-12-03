@@ -31,6 +31,7 @@
       <a href="#realizacje">Realizacje</a>
       <a href="/galeria/">Galeria</a>
       <a href="#uslugi">Usługi</a>
+      <a href="#pakiety">Pakiety</a>
       <a href="#jak">Jak pracuję</a>
     </nav>
     <span class="top-sep" aria-hidden="true"></span>
@@ -133,6 +134,51 @@
       </div>
     </section>
 
+    <!-- PAKIETY: ceny „od”, netto; przycisk wybiera pakiet w formularzu -->
+    <section class="packs" id="pakiety">
+      <div class="section-head">
+        <h2>Pakiety</h2>
+        <p>Ceny netto za jedną nieruchomość w Warszawie i okolicach. Dokładną kwotę podam po adresie i metrażu.</p>
+      </div>
+      <div class="pack-list">
+        <article class="pack">
+          <h3>Start</h3>
+          <p class="pack-price">od <b>490 zł</b> netto</p>
+          <ul>
+            <li>25–40 zdjęć HDR, proste ściany, widok za oknem</li>
+            <li>Gotowe w 24 godziny</li>
+            <li>Rozmiary pod Otodom i Instagram</li>
+          </ul>
+          <a class="btn btn-line" href="#kontakt" data-pakiet="Start">Wybieram Start</a>
+        </article>
+        <article class="pack pack-hot">
+          <span class="pack-tag">Najczęściej wybierany</span>
+          <h3>Promocja</h3>
+          <p class="pack-price">od <b>990 zł</b> netto</p>
+          <ul>
+            <li>Wszystko ze Startu</li>
+            <li>Rolka pionowa 30–45 s na Instagram i Facebook</li>
+            <li>Ujęcia z drona: budynek, okolica, dojazd</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt" data-pakiet="Promocja">Wybieram Promocję</a>
+        </article>
+        <article class="pack">
+          <h3>Premium</h3>
+          <p class="pack-price">od <b>1 790 zł</b> netto</p>
+          <ul>
+            <li>Wszystko z Promocji</li>
+            <li>Film oferty 60–90 s, poziomy na portal</li>
+            <li>Przelot FPV przez całe mieszkanie jednym ujęciem</li>
+          </ul>
+          <a class="btn btn-line" href="#kontakt" data-pakiet="Premium">Wybieram Premium</a>
+        </article>
+      </div>
+      <div class="pack-extra">
+        <p><b>Działka z wizualizacją AI</b> · od 500 zł netto do dowolnego pakietu: film z drona z granicami działki i tym, co można na niej postawić według planu miejscowego.</p>
+        <p><b>Dla biur nieruchomości</b> · pierwsza sesja 30% taniej na próbę, przy pakiecie 5 sesji 10% rabatu na każdą.</p>
+      </div>
+    </section>
+
     <!-- JAK PRACUJĘ: prawdziwa sekwencja, więc numeracja ma sens -->
     <section class="process" id="jak">
       <div class="section-head">
@@ -166,6 +212,13 @@
           <label class="chk"><input type="radio" name="kto" value="Agent / biuro nieruchomości" checked> Agent / biuro</label>
           <label class="chk"><input type="radio" name="kto" value="Właściciel"> Właściciel</label>
           <label class="chk"><input type="radio" name="kto" value="Firma / deweloper"> Firma / deweloper</label>
+        </fieldset>
+        <fieldset>
+          <legend>Pakiet</legend>
+          <label class="chk"><input type="radio" name="pakiet" value="Start"> Start</label>
+          <label class="chk"><input type="radio" name="pakiet" value="Promocja"> Promocja</label>
+          <label class="chk"><input type="radio" name="pakiet" value="Premium"> Premium</label>
+          <label class="chk"><input type="radio" name="pakiet" value="Do ustalenia" checked> Jeszcze nie wiem</label>
         </fieldset>
         <label>Imię<input name="imie" required autocomplete="given-name"></label>
         <label>Adres lub okolica<input name="adres" required autocomplete="street-address"></label>
