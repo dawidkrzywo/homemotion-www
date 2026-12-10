@@ -90,16 +90,17 @@ Zasada: jedna podstrona = jedna grupa fraz. Nowa grupa = nowa podstrona + wpis w
 - pakiety zdjęć dla agentów
 
 ## 7. Poradniki (ruch informacyjny, linki od agentów) → /poradnik/…
+Spis wszystkich: /poradnik/ (nowy artykuł = dopisać do listy ART w spisie, sitemap).
 Gotowe:
 - jak przygotować mieszkanie do sesji zdjęciowej / do zdjęć / do sprzedaży
-Kolejne tematy (jeden artykuł na temat):
-- ile kosztuje sesja zdjęciowa mieszkania 2027 (cennik, porównanie)
+- ile kosztuje sesja zdjęciowa mieszkania (cennik 2027, netto/brutto, telefon czy fotograf) → /poradnik/ile-kosztuje-sesja-zdjeciowa-mieszkania/ (10.12.2026)
+- zdjęcia mieszkania na wynajem / airbnb / booking: 12 kadrów i kolejność → /poradnik/zdjecia-mieszkania-na-wynajem/ (10.12.2026)
+Kolejne tematy (jeden artykuł na temat, rytm: 2 na miesiąc):
 - home staging tanio: co zrobić przed sprzedażą mieszkania
 - jak zrobić dobre zdjęcia mieszkania telefonem (i kiedy to nie wystarcza)
 - czy film zwiększa szansę sprzedaży mieszkania
 - dron w warszawie: gdzie można latać (strefy CTR, DroneTower)
 - jak sprzedać działkę: zdjęcia, film, wizualizacja
-- zdjęcia mieszkania na airbnb: 10 kadrów, które muszą być
 - jak przygotować dom do sesji z drona
 
 ## 8. Marka (musi wychodzić nr 1 od razu)
