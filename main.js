@@ -14,6 +14,15 @@ const KONTAKT = {
   document.querySelectorAll("[data-phone-short]").forEach(a => { a.href = tel; a.setAttribute("aria-label", "Zadzwoń: " + krotki); const s = a.querySelector("span"); if (s) s.textContent = krotki; });
   document.querySelectorAll("[data-instagram]").forEach(a => { a.href = KONTAKT.instagram; });
 
+  // Wersja robocza (adresy *.pages.dev): mały znacznik w rogu, żeby nie pomylić z prawdziwą stroną.
+  if (location.hostname.endsWith(".pages.dev")) {
+    const znak = document.createElement("div");
+    znak.textContent = location.hostname.startsWith("roboczy.") ? "WERSJA ROBOCZA" : "PODGLĄD";
+    znak.setAttribute("aria-hidden", "true");
+    znak.style.cssText = "position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9999;padding:5px 10px;border-radius:0 0 6px 6px;background:#f0a93b;color:#121b2e;font:700 12px/1 system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)";
+    document.body.appendChild(znak);
+  }
+
   // Podstrony usług (np. /fotografia-nieruchomosci/) nie mają filmu, galerii ani formularza: dalej tylko strona główna.
   if (!document.querySelector(".hero")) return;
 

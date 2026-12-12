@@ -7,6 +7,7 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Publikacja: Cloudflare Pages, projekt `homemotion-www`. Każdy push na `main` publikuje się sam w ~1 min.
   - adres testowy: https://homemotion-www.pages.dev
   - produkcja: https://www.homemotion.pl
+- Wersja robocza (12.12.2026): gałąź `roboczy` → https://roboczy.homemotion-www.pages.dev (Cloudflare buduje podgląd każdej gałęzi poza `main`, produkcja nietknięta). Na hasło „wrzuć na roboczą”: zmiany na `roboczy` (najpierw `git merge main`, żeby była aktualna), push, link do sprawdzenia. Na hasło „publikuj roboczą”/„wrzuć na żywo”: merge `roboczy` → `main`, push. Na adresach `*.pages.dev` `main.js` pokazuje u góry znacznik „WERSJA ROBOCZA”/„PODGLĄD” (nie ma go na www.homemotion.pl; galeria nie ładuje `main.js`). Formularz na roboczej wysyła prawdziwe maile na biuro@.
 - `homemotion.pl` (bez www) przekierowuje na `www` przez starego WordPressa na LH.pl (Ustawienia → Ogólne → Adres witryny = https://www.homemotion.pl). Nie ruszać tej instalacji.
 
 ## Domena, DNS, poczta (nie psuć!)
