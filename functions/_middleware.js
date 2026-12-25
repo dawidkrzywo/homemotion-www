@@ -2,7 +2,7 @@
 // Gdy W_PRZYGOTOWANIU = true, na www.homemotion.pl każdy adres pokazuje /w-przygotowaniu/.
 // Wersja robocza (roboczy.homemotion-www.pages.dev) i inne podglądy działają normalnie.
 // Żeby wrócić z pełną stroną: ustawić false (albo usunąć ten plik), commit + push na main.
-const W_PRZYGOTOWANIU = true;
+const W_PRZYGOTOWANIU = false;
 
 const PRODUKCJA = ["www.homemotion.pl", "homemotion.pl"];
 // Pliki potrzebne samej planszy (tło, ikonki) i dla wyszukiwarek.
