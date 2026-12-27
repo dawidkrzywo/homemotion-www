@@ -20,8 +20,8 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 ## Google (SEO, Search Console)
 - Search Console: usługa typu „Domena” `homemotion.pl`, weryfikacja rekordem TXT `google-site-verification=…` w DNS LH.pl (osobny rekord obok SPF, nie ruszać).
 - `sitemap.xml` (wszystkie podstrony), `robots.txt` (blokuje `/narzedzia/`, wskazuje sitemap). Nowa podstrona = dopisać ją do `sitemap.xml`.
-- Podstrony pod frazy (03.12.2026): `/fotografia-nieruchomosci/`, `/film-nieruchomosci/`, `/zdjecia-z-drona-nieruchomosci/`, `/przelot-fpv/`, `/film-dzialki/`, `/rzut-mieszkania/` (05.12.2026), `/dla-biur-nieruchomosci/`, `/poradnik/przygotowanie-mieszkania-do-sesji/`. Każda: własny title/description, H1 z frazą, FAQ, dane strukturalne (Service + FAQPage + BreadcrumbList; poradnik: Article), linki do pozostałych. Klasa `body.podstrona`, style na końcu `styles.css`; `main.js` na podstronach podmienia tylko kontakt (dalej `return`, bo nie ma `.hero`).
-- Strona główna: JSON-LD `ProfessionalService` (`@id` …/#firma, telefon, e-mail, obszar, pakiety), `WebSite`, `FAQPage`; sekcja `#pytania` (FAQ) przed kontaktem; duża stopka z usługami i miejscowościami (ta sama na podstronach — zmiana w stopce = we wszystkich plikach).
+- Podstrony pod frazy (03.12.2026): `/fotografia-nieruchomosci/`, `/film-nieruchomosci/`, `/zdjecia-z-drona-nieruchomosci/`, `/przelot-fpv/`, `/film-dzialki/`, `/rzut-mieszkania/` (05.12.2026), `/dla-biur-nieruchomosci/`, `/wizualizacje-dla-deweloperow/` (27.12.2026), `/poradnik/przygotowanie-mieszkania-do-sesji/`. Każda: własny title/description, H1 z frazą, FAQ, dane strukturalne (Service + FAQPage + BreadcrumbList; poradnik: Article), linki do pozostałych. Klasa `body.podstrona`, style na końcu `styles.css`; `main.js` na podstronach podmienia tylko kontakt (dalej `return`, bo nie ma `.hero`).
+- Strona główna: JSON-LD `ProfessionalService` (`@id` …/#firma, telefon, e-mail, obszar, pakiety), `WebSite`, `FAQPage`; sekcja `#pytania` (FAQ) przed kontaktem; stopka z usługami i miejscowościami (z szablonu, patrz Treść).
 - Mapa fraz i plan działań poza stroną: `narzedzia/seo-frazy.md`. Nowy poradnik = `poradnik/<slug>/index.html` (skopiować istniejący), sitemap, link w stopce.
 - Każda podstrona ma `<link rel="canonical">` i `og:url` z adresem na `https://www.homemotion.pl/…`.
 - `_headers` (Cloudflare Pages): `X-Robots-Tag: noindex` dla `homemotion-www.pages.dev` i podglądów gałęzi, żeby adres testowy nie trafiał do Google.
@@ -30,9 +30,11 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 
 ## Treść
 - Telefon, e-mail i Instagram: w `main.js` (obiekt `KONTAKT`), podmienia się na całej stronie. Telefon: +48 608 590 939. E-mail: biuro@homemotion.pl (kontakt@ nie istnieje). Formularz wysyła przez FormSubmit (aktywowany) na biuro@, po sukcesie popup `#wyslano` (podgląd: `/#test-popup`). Instagram: https://www.instagram.com/homemotion.pl/ (linki z atrybutem `data-instagram`).
-- Nagłówek (wariant 2 z planszy Design): menu Realizacje / Usługi / Jak pracuję, kreska, ikona Instagrama, słuchawka + numer bez +48 (`data-phone-short`), pomarańczowy przycisk „Umów sesję” → #kontakt. Na telefonie zostaje logo + Instagram (dzwonienie jest w dolnym pasku).
+- Wygląd (27.12.2026, na wzór pocztówkowej strony lokalu eventowego, którą wskazał Dawid): biała ramka wokół pierwszego ekranu z filmem, granat + biel + ciepła biel, szeryfowe nagłówki wersalikami, bez zaokrągleń. Tokeny kolorów i krojów w `menu.css` (ładowany przed `styles.css`, także w galerii). Bursztyn #f0a93b tylko w znaku logo i zapalonych oknach budynku.
+- Nagłówek, menu wysuwane i stopka: jedno źródło w `narzedzia/szablon/naglowek.html` i `stopka.html`. Po zmianie: `node narzedzia/szablon.mjs` (wstawia je we wszystkie strony między znacznikami `naglowek:start/koniec`, `stopka:start/koniec`). Zachowanie menu: `menu.js`.
 - Pakiety z cenami „od” netto (03.12.2026, na życzenie; wcześniej bez cennika): Start od 490 zł, Promocja od 990 zł (polecany), Premium od 1 790 zł; dodatek działka z wizualizacją AI od 500 zł; rzut mieszkania 2D z wymiarami od 250 zł, 2D + 3D z wizualizacją od 590 zł (05.12.2026, ceny wstępne do potwierdzenia przez Dawida; checkbox „Rzut 2D/3D” w formularzu); dla biur pierwsza sesja −30%, pakiet 5 sesji −10%. Sekcja `#pakiety`, przycisk pakietu zaznacza pakiet i zakres w formularzu (pole „Pakiet” idzie w mailu). Grupa docelowa: agenci nieruchomości (pakiety promocyjne: zdjęcia, rolki, dron).
-- Planowane: sekcja filmów jak na dji.com/pl (pełnoekranowa plansza, przewijanie strzałką, bez pasków), portfolio realizacji, formularz wyceny.
+- `/wizualizacje-dla-deweloperow/`: klikalny rysunek budynku (`inwestycja.js`, dane w atrybutach `data-*` okien) — budynek, metraże i ceny są wymyślone i tak podpisane. Prawdziwe inwestycje pokazywać dopiero za pisemną zgodą inwestora; repo jest publiczne, więc nazw też nie wpisywać. Link `/?dla=deweloper#kontakt` zaznacza w formularzu „Firma / deweloper” i „Wizualizacja inwestycji”.
+- Karuzela w `#realizacje` pokazuje całą ostatnią sesję (pierwszą z listy `SESJE`).
 
 ## Filmy
 - Źródła (mastery) użytkownik wrzuca do `E:\Home Motion\.Pliki źródłowe na stronę` na swoim PC. Do repo trafiają tylko wersje skompresowane.
@@ -44,7 +46,7 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Limit Cloudflare Pages: 25 MB na plik. Cel: 3–8 MB na wersję.
 
 ## Czcionki
-- Napis logo: Michroma 400 (`--f-logo`), tylko w logo. Nagłówki, liczby, telefon: Red Hat Display 800 (`--f-head`). Menu, opisy, przyciski, formularz: Red Hat Text 400–700 (`--f`). Wszystkie z Google Fonts, jeden link w `<head>`. (Geologica + Michroma w nagłówkach odrzucone jako zbyt techniczne.)
+- Nagłówki, cena, telefon: Gilda Display 400 (`--f-head`). Reszta: Jost 300–500 (`--f`). Google Fonts, jeden link w `<head>`. Napis Michroma został tylko w plikach logo (`assets/logo/`), na stronie w nagłówku jest sam znak.
 
 ## Logo
 - Znak: obrys domu (granat #121b2e albo biały) z pomarańczowym trójkątem play (#f0a93b) w środku; napis „Home Motion” Michroma 400 (jedyna grubość; wybrana zamiast Archivo, które było zbyt generyczne). Projekt: plansza Design „Logo Home Motion”, wersja 1.
@@ -55,7 +57,7 @@ Strona firmowa Home Motion sp. z o.o. (fotografia i filmy nieruchomości, rolki,
 - Źródła: `E:\Home Motion\.Pliki źródłowe na stronę\Sesje\<nazwa>` na PC użytkownika.
 - Na stronie tylko: miasto, dzielnica (może być pusta, np. Ząbki), ulica. Bez metrażu, opisów, nazwisk i numerów lokali.
 - Pliki: `assets/sesje/<folder>/NN.webp` (1920 px, q80) i `NN-m.webp` (800 px, q74); kolejność = kolejność w galerii, `01` to okładka.
-- Kafelki generuje `main.js` z listy `SESJE` (najnowsza na górze; pierwsza = duży kafelek). Pierwsze 6 widać od razu, reszta pod przyciskiem „Pokaż wszystkie sesje”. W `index.html` nic nie trzeba dopisywać.
+- Kafelki generuje `main.js` z listy `SESJE` (najnowsza na górze; pierwsza trafia też do karuzeli). Pierwsze 6 widać od razu, reszta pod przyciskiem „Pokaż wszystkie sesje”. W `index.html` nic nie trzeba dopisywać.
 - Na PC użytkownika NIE MA Pythona (tylko atrapy ze Sklepu Windows) — nie instalować, nie szukać. Konwersja przez ffmpeg z Shutter Encodera: `C:\Program Files\Shutter Encoder\Library\ffmpeg.exe` (ma libwebp). Node jest (`node --check main.js` do sprawdzenia składni).
 - Nowa sesja krok po kroku (PowerShell):
   1. Adres (miasto, dzielnica, ulica) z karty sesji w Notion (baza „Sesje HM”), np. „Butrymów 24DB1, Marki” → Marki, bez dzielnicy, ul. Butrymów.

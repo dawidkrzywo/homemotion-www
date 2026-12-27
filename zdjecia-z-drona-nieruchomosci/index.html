@@ -14,12 +14,14 @@
   <link rel="canonical" href="https://www.homemotion.pl/zdjecia-z-drona-nieruchomosci/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&family=Michroma&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#121b2e">
+  <meta name="theme-color" content="#0e1c3a">
+  <link rel="stylesheet" href="/menu.css">
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Zdjęcia i film z drona dla nieruchomości", "serviceType": "Fotografia i filmowanie z drona", "description": "Zdjęcia i filmy z drona domów, budynków, działek i inwestycji. Okolica, dojazd, granice działki.", "provider": {"@id": "https://www.homemotion.pl/#firma"}, "areaServed": [{"@type": "City", "name": "Warszawa"}, {"@type": "AdministrativeArea", "name": "województwo mazowieckie"}], "offers": {"@type": "Offer", "priceCurrency": "PLN", "price": "990", "description": "cena od, netto", "url": "https://www.homemotion.pl/#pakiety"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile kosztują zdjęcia z drona domu?", "acceptedAnswer": {"@type": "Answer", "text": "Ujęcia z drona są w pakiecie Promocja od 990 zł netto razem ze zdjęciami wnętrz i rolką. Sama działka z wizualizacją AI to dodatek od 500 zł netto."}}, {"@type": "Question", "name": "Czy można latać dronem w Warszawie?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, ale duża część miasta leży w strefie kontrolowanej lotniska Chopina i w strefach z ograniczeniami. Przed każdym lotem sprawdzam strefy i wymagane zgody, a termin dobieram do pogody."}}, {"@type": "Question", "name": "Co jeśli pada albo mocno wieje?", "acceptedAnswer": {"@type": "Answer", "text": "Przekładam same ujęcia z drona na inny dzień bez dodatkowej opłaty, wnętrza możemy zrobić w ustalonym terminie."}}, {"@type": "Question", "name": "Czy pokażecie granice działki?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Na filmie i zdjęciach zaznaczam granice działki, a w wersji z wizualizacją AI pokazuję, co można na niej postawić."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home Motion", "item": "https://www.homemotion.pl/"}, {"@type": "ListItem", "position": 2, "name": "Zdjęcia z drona", "item": "https://www.homemotion.pl/zdjecia-z-drona-nieruchomosci/"}]}</script>
@@ -27,37 +29,88 @@
 <body class="podstrona">
   <a class="skip" href="#tresc">Przejdź do treści</a>
 
-  <header class="top solid" id="top">
+  <!-- naglowek:start -->
+  <header class="top" id="top">
     <a class="logo" href="/" aria-label="Home Motion, strona główna">
-      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46 L50 16 L86 46 V86 H14 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M44 46 L63 58 L44 70 Z" fill="#f0a93b" stroke="#f0a93b" stroke-width="3" stroke-linejoin="round"/></svg>
-      <span>Home&nbsp;Motion</span>
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46 L50 16 L86 46 V86 H14 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M44 46 L63 58 L44 70 Z" fill="#f0a93b" stroke="#f0a93b" stroke-width="3" stroke-linejoin="round"/></svg>
     </a>
     <nav class="nav" aria-label="Główne">
-      <a href="/#realizacje">Realizacje</a>
-      <a href="/galeria/">Galeria</a>
-      <a href="/#uslugi">Usługi</a>
-      <a href="/#pakiety">Pakiety</a>
-      <a href="/#jak">Jak pracuję</a>
+      <div class="nav-item"><a href="/#realizacje">Realizacje</a></div>
+      <div class="nav-item"><a href="/#uslugi">Usługi</a>
+        <ul class="nav-sub">
+          <li><a href="/fotografia-nieruchomosci/">Zdjęcia</a></li>
+          <li><a href="/film-nieruchomosci/">Film i rolki</a></li>
+          <li><a href="/zdjecia-z-drona-nieruchomosci/">Dron</a></li>
+          <li><a href="/przelot-fpv/">Przelot FPV</a></li>
+          <li><a href="/film-dzialki/">Film działki</a></li>
+          <li><a href="/rzut-mieszkania/">Rzut 2D i 3D</a></li>
+        </ul>
+      </div>
+      <div class="nav-item"><a href="/wizualizacje-dla-deweloperow/">Dla deweloperów</a></div>
+      <div class="nav-item"><a href="/#pakiety">Pakiety</a></div>
+      <div class="nav-item"><a href="/galeria/">Galeria</a></div>
+      <div class="nav-item"><a href="/#jak">Jak pracuję</a></div>
     </nav>
-    <span class="top-sep" aria-hidden="true"></span>
-    <a class="top-ig" href="https://www.instagram.com/homemotion.pl/" target="_blank" rel="noopener" data-instagram aria-label="Home Motion na Instagramie">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+    <a class="top-btn top-cta" href="/#kontakt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Umów sesję</span>
     </a>
-    <a class="top-tel" href="tel:+48608590939" data-phone-short aria-label="Zadzwoń: 608 590 939">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <a class="top-btn top-tel" href="tel:+48608590939" data-phone-short aria-label="Zadzwoń: 608 590 939">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
       <span>608 590 939</span>
     </a>
-    <a class="top-cta" href="/#kontakt">Umów sesję</a>
+    <a class="top-ig" href="https://www.instagram.com/homemotion.pl/" target="_blank" rel="noopener" data-instagram aria-label="Home Motion na Instagramie">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+    </a>
+    <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </header>
+
+  <div class="dim" aria-hidden="true"></div>
+  <div class="panel" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="burger" type="button" aria-label="Zamknij menu"><i></i><i></i><i></i></button>
+    <svg class="panel-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46 L50 16 L86 46 V86 H14 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 L63 58 L44 70 Z" fill="#f0a93b" stroke="#f0a93b" stroke-width="3" stroke-linejoin="round"/></svg>
+    <ul class="panel-main">
+      <li style="--i:0"><a href="/">Strona główna</a></li>
+      <li style="--i:1"><a href="/#realizacje">Realizacje</a></li>
+      <li style="--i:2"><a href="/galeria/">Galeria</a></li>
+      <li style="--i:3"><a href="/#uslugi">Usługi</a>
+        <ul class="panel-sub">
+          <li><a href="/fotografia-nieruchomosci/">Zdjęcia</a></li>
+          <li><a href="/film-nieruchomosci/">Film i rolki</a></li>
+          <li><a href="/zdjecia-z-drona-nieruchomosci/">Dron</a></li>
+          <li><a href="/przelot-fpv/">Przelot FPV</a></li>
+          <li><a href="/film-dzialki/">Film działki</a></li>
+          <li><a href="/rzut-mieszkania/">Rzut 2D i 3D</a></li>
+        </ul>
+      </li>
+      <li style="--i:4"><a href="/wizualizacje-dla-deweloperow/">Dla deweloperów</a></li>
+      <li style="--i:5"><a href="/dla-biur-nieruchomosci/">Dla biur</a></li>
+      <li style="--i:6"><a href="/#pakiety">Pakiety</a></li>
+      <li style="--i:7"><a href="/#jak">Jak pracuję</a></li>
+      <li style="--i:8"><a href="/#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="panel-foot" style="--i:9">
+      <a class="panel-tel" href="tel:+48608590939" data-phone>+48 608 590 939</a>
+      <a href="mailto:biuro@homemotion.pl">biuro@homemotion.pl</a>
+      <a href="https://www.instagram.com/homemotion.pl/" target="_blank" rel="noopener" data-instagram>Instagram</a>
+    </div>
+  </div>
+  <!-- naglowek:koniec -->
 
   <main id="tresc">
     <section class="p-hero">
+      <div class="card">
+      <div class="card-media"><img src="/assets/hero-poster.jpg" alt="" fetchpriority="high" width="1920" height="1280"></div>
+      <div class="card-copy">
       <nav class="crumbs" aria-label="Jesteś tutaj"><a href="/">Home Motion</a> <span aria-hidden="true">/</span> Zdjęcia z drona</nav>
       <h1>Zdjęcia i&nbsp;film z&nbsp;drona dla nieruchomości</h1>
-      <p class="p-lede">Dom z&nbsp;ogrodem, budynek, okolica, dojazd i&nbsp;zieleń z&nbsp;góry. Działki z&nbsp;zaznaczonymi granicami. Ujęcia z&nbsp;drona nagrywam przy tej samej wizycie co zdjęcia wnętrz.</p>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="p-lede lede">Dom z&nbsp;ogrodem, budynek, okolica, dojazd i&nbsp;zieleń z&nbsp;góry. Działki z&nbsp;zaznaczonymi granicami. Ujęcia z&nbsp;drona nagrywam przy tej samej wizycie co zdjęcia wnętrz.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="tel:+48608590939" data-phone-btn>Zadzwoń: 608 590 939</a>
-        <a class="btn btn-line" href="/#kontakt">Zapytaj o termin</a>
+        <a class="btn btn-light" href="tel:+48608590939" data-phone-btn>Zadzwoń: 608 590 939</a>
+        <a class="btn btn-ghost" href="/#kontakt">Zapytaj o termin</a>
+      </div>
+    </div>
       </div>
     </section>
     <section class="prose">
@@ -114,50 +167,62 @@
         <li><a href="/rzut-mieszkania/">Rzut mieszkania 2D i 3D</a></li>
         <li><a href="/dla-biur-nieruchomosci/">Dla biur nieruchomości</a></li>
         <li><a href="/poradnik/przygotowanie-mieszkania-do-sesji/">Jak przygotować mieszkanie do zdjęć</a></li>
+        <li><a href="/wizualizacje-dla-deweloperow/">Wizualizacje dla deweloperów</a></li>
       </ul>
     </section>
     <section class="p-cta">
       <h2>Umów sesję</h2>
       <p>Napisz adres i metraż albo po prostu zadzwoń. Zwykle sesja jest możliwa w ciągu 2–3 dni.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="tel:+48608590939" data-phone-btn>Zadzwoń: 608 590 939</a>
+        <a class="btn btn-light" href="tel:+48608590939" data-phone-btn>Zadzwoń: 608 590 939</a>
         <a class="btn btn-ghost" href="/#kontakt">Formularz zapytania</a>
       </div>
     </section>
   </main>
 
-  <footer class="foot-big">
-    <div class="fb-col fb-firma">
-      <p class="fb-logo"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46 L50 16 L86 46 V86 H14 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M44 46 L63 58 L44 70 Z" fill="#f0a93b" stroke="#f0a93b" stroke-width="3" stroke-linejoin="round"/></svg><span>Home&nbsp;Motion</span></p>
-      <p>Zdjęcia, filmy i ujęcia z drona dla nieruchomości na sprzedaż i wynajem.</p>
-      <p><a href="tel:+48608590939" data-phone>+48 608 590 939</a><br><a href="mailto:biuro@homemotion.pl">biuro@homemotion.pl</a><br><a href="https://www.instagram.com/homemotion.pl/" target="_blank" rel="noopener" data-instagram>Instagram @homemotion.pl</a></p>
+  <!-- stopka:start -->
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-col foot-firma">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46 L50 16 L86 46 V86 H14 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M44 46 L63 58 L44 70 Z" fill="#f0a93b" stroke="#f0a93b" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p class="foot-name">Home Motion</p>
+        <p><a href="tel:+48608590939" data-phone>+48 608 590 939</a><br><a href="mailto:biuro@homemotion.pl">biuro@homemotion.pl</a><br><a href="https://www.instagram.com/homemotion.pl/" target="_blank" rel="noopener" data-instagram>Instagram @homemotion.pl</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Zdjęcia i film">
+        <p class="foot-h">Zdjęcia i film</p>
+        <ul>
+          <li><a href="/fotografia-nieruchomosci/">Zdjęcia nieruchomości</a></li>
+          <li><a href="/film-nieruchomosci/">Film i rolki</a></li>
+          <li><a href="/zdjecia-z-drona-nieruchomosci/">Zdjęcia z drona</a></li>
+          <li><a href="/przelot-fpv/">Przelot FPV</a></li>
+          <li><a href="/galeria/">Galeria</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Wizualizacje i współpraca">
+        <p class="foot-h">Wizualizacje i współpraca</p>
+        <ul>
+          <li><a href="/wizualizacje-dla-deweloperow/">Wizualizacje dla deweloperów</a></li>
+          <li><a href="/film-dzialki/">Film działki z wizualizacją AI</a></li>
+          <li><a href="/rzut-mieszkania/">Rzut mieszkania 2D i 3D</a></li>
+          <li><a href="/dla-biur-nieruchomosci/">Dla biur nieruchomości</a></li>
+          <li><a href="/poradnik/przygotowanie-mieszkania-do-sesji/">Jak przygotować mieszkanie do zdjęć</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Gdzie pracuję</p>
+        <p>Warszawa (wszystkie dzielnice) i okolice: Ząbki, Marki, Kobyłka, Wołomin, Zielonka, Legionowo, Jabłonna, Łomianki, Piaseczno, Konstancin-Jeziorna, Józefów, Otwock, Pruszków, Piastów, Ożarów Mazowiecki, Raszyn.</p>
+      </div>
+      <p class="foot-end">© 2026 Home Motion sp. z o.o.</p>
     </div>
-    <nav class="fb-col" aria-label="Usługi">
-      <p class="fb-h">Usługi</p>
-      <ul>
-        <li><a href="/fotografia-nieruchomosci/">Zdjęcia nieruchomości</a></li>
-        <li><a href="/film-nieruchomosci/">Film i rolki</a></li>
-        <li><a href="/zdjecia-z-drona-nieruchomosci/">Zdjęcia z drona</a></li>
-        <li><a href="/przelot-fpv/">Przelot FPV</a></li>
-        <li><a href="/film-dzialki/">Film działki z wizualizacją AI</a></li>
-        <li><a href="/rzut-mieszkania/">Rzut mieszkania 2D i 3D</a></li>
-        <li><a href="/dla-biur-nieruchomosci/">Dla biur nieruchomości</a></li>
-        <li><a href="/poradnik/przygotowanie-mieszkania-do-sesji/">Jak przygotować mieszkanie do zdjęć</a></li>
-        <li><a href="/galeria/">Galeria</a></li>
-      </ul>
-    </nav>
-    <div class="fb-col">
-      <p class="fb-h">Gdzie pracuję</p>
-      <p>Warszawa (wszystkie dzielnice) i okolice: Ząbki, Marki, Kobyłka, Wołomin, Zielonka, Legionowo, Jabłonna, Łomianki, Piaseczno, Konstancin-Jeziorna, Józefów, Otwock, Pruszków, Piastów, Ożarów Mazowiecki, Raszyn.</p>
-    </div>
-    <p class="fb-bottom">© 2026 Home Motion sp. z o.o.</p>
   </footer>
+  <!-- stopka:koniec -->
 
   <div class="dock" aria-label="Szybki kontakt">
     <a class="btn btn-primary" href="tel:+48608590939" data-phone-btn>Zadzwoń</a>
-    <a class="btn btn-ghost" href="/#kontakt">Zapytaj o termin</a>
+    <a class="btn btn-line" href="/#kontakt">Zapytaj o termin</a>
   </div>
 
+  <script src="/menu.js" defer></script>
   <script src="/main.js" defer></script>
 </body>
 </html>

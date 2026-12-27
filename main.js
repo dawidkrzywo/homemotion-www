@@ -23,35 +23,32 @@ const KONTAKT = {
     document.body.appendChild(znak);
   }
 
+  // Elementy z data-r pojawiają się przy przewijaniu (bez skryptu są widoczne od razu)
+  const pokazuj = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); pokazuj.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const obserwuj = () => document.querySelectorAll("[data-r]:not(.in)").forEach(el => pokazuj.observe(el));
+  obserwuj();
+
   // Podstrony usług (np. /fotografia-nieruchomosci/) nie mają filmu, galerii ani formularza: dalej tylko strona główna.
   if (!document.querySelector(".hero")) return;
 
-  // Nagłówek: przezroczysty nad filmem, pełny po przewinięciu
-  const top = document.querySelector(".top");
-  const hero = document.querySelector(".hero");
-  const onScroll = () => top.classList.toggle("solid", window.scrollY > hero.offsetHeight - 80);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
   // Film: jeśli pliku jeszcze nie ma, zostaje tło zastępcze
   const video = document.querySelector(".hero-video");
-  const src = video.querySelector("source");
+  // Przeglądarka zgłasza błąd także przy wersji pominiętej (np. „na telefon” na komputerze), dlatego liczy się dopiero ostatnia.
+  const zrodla = video.querySelectorAll("source");
   const hide = () => video.classList.add("missing");
-  src.addEventListener("error", hide);
+  zrodla[zrodla.length - 1].addEventListener("error", hide);
   video.addEventListener("error", hide);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); video.pause(); }
 
-  // Licznik czasu w wizjerze (godz:min:sek:klatki, 25 kl/s)
-  const tc = document.querySelector(".tc");
-  const t0 = performance.now();
-  const pad = n => String(n).padStart(2, "0");
-  const tick = () => {
-    const f = Math.floor((performance.now() - t0) / 40);
-    const s = Math.floor(f / 25);
-    tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
-    requestAnimationFrame(tick);
-  };
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
+  // Przycisk pauzy w rogu filmu
+  const stop = document.querySelector(".film-stop");
+  const stan = () => { stop.classList.toggle("off", video.paused); stop.setAttribute("aria-label", video.paused ? "Odtwórz film" : "Zatrzymaj film"); };
+  stop.addEventListener("click", () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  video.addEventListener("play", stan);
+  video.addEventListener("pause", stan);
+  stan();
 
   // Galeria sesji: pliki w assets/sesje/<folder>/NN.webp (duże) i NN-m.webp (miniatury), 01 = okładka.
   // NOWA SESJA: wrzuć zdjęcia do assets/sesje/<folder>/ i dopisz linijkę NA GÓRZE listy (najnowsza pierwsza).
@@ -63,23 +60,25 @@ const KONTAKT = {
     { folder: "skrajna",         miasto: "Ząbki",    dzielnica: "",            ulica: "ul. Skrajna",        zdjec: 4 },
   ];
   const NA_START = 6; // tyle kafelków widać od razu, reszta pod „Pokaż wszystkie”
-  const miejsce = s => [s.miasto, s.dzielnica].filter(Boolean).join(" · ");
   const tytul = s => [s.ulica, s.dzielnica, s.miasto].filter(Boolean).join(", ");
   const siatka = document.getElementById("sesje");
   siatka.innerHTML = SESJE.map((s, i) => {
     const okl = `assets/sesje/${s.folder}/01`;
-    return `<li class="w${i === 0 ? " w-feature" : ""}"${i >= NA_START ? " hidden" : ""}>
+    return `<li data-r style="--d:${i % 3}"${i >= NA_START ? " hidden" : ""}>
       <button class="w-open" type="button" data-i="${i}" aria-label="Galeria: ${tytul(s)}, ${s.zdjec} zdjęć">
-        <img src="${okl}-m.webp" srcset="${okl}-m.webp 800w, ${okl}.webp 1920w" sizes="${i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"}" alt="Zdjęcie nieruchomości: ${tytul(s)}" loading="lazy" decoding="async">
-        <span class="w-cap"><span class="w-loc">${miejsce(s)}</span><strong>${s.ulica}</strong></span>
+        <span class="w-pic"><img src="${okl}-m.webp" srcset="${okl}-m.webp 800w, ${okl}.webp 1920w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 570px" alt="Zdjęcie nieruchomości: ${tytul(s)}" loading="lazy" decoding="async" width="800" height="533"></span>
+        <span class="w-cap"><strong>${s.ulica}</strong><span class="w-meta"><span>${[s.miasto, s.dzielnica].filter(Boolean).join(", ")}</span><span>${s.zdjec} ${s.zdjec % 10 >= 2 && s.zdjec % 10 <= 4 && ~~(s.zdjec / 10) !== 1 ? "zdjęcia" : "zdjęć"}</span></span></span>
       </button>
     </li>`;
   }).join("");
+  // 2 lub 4 karty: po dwie w rzędzie, w innych przypadkach po trzy
+  if ([1, 2, 4].includes(Math.min(SESJE.length, NA_START))) siatka.style.setProperty("--kol", 2);
+  obserwuj();
   const wiecej = document.querySelector(".w-more");
   if (SESJE.length > NA_START) {
     wiecej.hidden = false;
     wiecej.textContent = `Pokaż wszystkie sesje (${SESJE.length})`;
-    wiecej.addEventListener("click", () => { siatka.querySelectorAll("li[hidden]").forEach(li => { li.hidden = false; }); wiecej.hidden = true; });
+    wiecej.addEventListener("click", () => { siatka.querySelectorAll("li[hidden]").forEach(li => { li.hidden = false; li.classList.add("in"); }); wiecej.hidden = true; });
   }
   const lb = document.getElementById("galeria");
   const lbImg = lb.querySelector(".lb-img");
@@ -94,12 +93,51 @@ const KONTAKT = {
     lbN.textContent = `${idx + 1} / ${n}`;
     [idx + 1, idx - 1].forEach(j => { new Image().src = plik(SESJE[cur], (j + n) % n); });
   };
-  siatka.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => {
-    cur = +b.dataset.i;
+  const otworz = (s, i) => {
+    cur = s;
     lb.querySelector(".lb-title").textContent = tytul(SESJE[cur]);
     lb.showModal();
-    pokaz(0);
+    pokaz(i);
+  };
+  siatka.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => {
+    otworz(+b.dataset.i, 0);
   }));
+
+  // Pokaz: zdjęcia z ostatniej sesji (pierwsza na liście SESJE), strzałki, palec i klik na pełny ekran
+  const pok = document.getElementById("pokaz");
+  const okno1 = pok.querySelector(".slides-win");
+  const podpis = document.querySelector(".slides-cap");
+  const ost = SESJE[0];
+  let nr = 0;
+  const kadr = i => {
+    nr = (i + ost.zdjec) % ost.zdjec;
+    const src = plik(ost, nr);
+    let img = [...okno1.children].find(x => x.dataset.nr === String(nr));
+    if (!img) {
+      img = new Image();
+      img.dataset.nr = nr; img.alt = ""; img.decoding = "async";
+      img.sizes = "(max-width: 1250px) 100vw, 1170px";
+      img.srcset = `${src.replace(".webp", "-m.webp")} 800w, ${src} 1920w`;
+      img.src = src;
+      okno1.append(img);
+    }
+    const ja = nr;
+    img.decode().catch(() => {}).then(() => { if (ja === nr) [...okno1.children].forEach(x => x.classList.toggle("on", x === img)); });
+    okno1.setAttribute("aria-label", `Powiększ zdjęcie ${nr + 1} z ${ost.zdjec}: ${tytul(ost)}`);
+    podpis.querySelector("b").textContent = [ost.ulica, ost.dzielnica, ost.miasto].filter(Boolean).join(", ");
+    podpis.querySelector("span").textContent = `Ostatnia sesja, zdjęcie ${nr + 1} z ${ost.zdjec}`;
+  };
+  kadr(0);
+  pok.querySelector(".arrow-l").addEventListener("click", () => kadr(nr - 1));
+  pok.querySelector(".arrow-r").addEventListener("click", () => kadr(nr + 1));
+  let px = null, przesun = false;
+  okno1.addEventListener("touchstart", e => { px = e.touches[0].clientX; przesun = false; }, { passive: true });
+  okno1.addEventListener("touchend", e => {
+    if (px === null) return;
+    const dx = e.changedTouches[0].clientX - px; px = null;
+    if (Math.abs(dx) > 40) { przesun = true; kadr(nr + (dx < 0 ? 1 : -1)); setTimeout(() => { przesun = false; }, 400); }
+  });
+  okno1.addEventListener("click", () => { if (!przesun) otworz(0, nr); });
   lb.querySelector(".lb-x").addEventListener("click", () => lb.close());
   lb.querySelector(".lb-prev").addEventListener("click", () => pokaz(idx - 1));
   lb.querySelector(".lb-next").addEventListener("click", () => pokaz(idx + 1));
@@ -139,6 +177,11 @@ const KONTAKT = {
     if (r) r.checked = true;
     form.querySelectorAll("input[name=zakres]").forEach(c => { c.checked = (ZAKRES[p] || []).includes(c.value); });
   }));
+  // Wejście ze strony dla deweloperów (/?dla=deweloper#kontakt): od razu zaznaczone „Firma / deweloper” i wizualizacja
+  if (new URLSearchParams(location.search).get("dla") === "deweloper") {
+    form.querySelector('input[name=kto][value^="Firma"]').checked = true;
+    form.querySelectorAll("input[name=zakres]").forEach(c => { c.checked = c.value === "Wizualizacja inwestycji"; });
+  }
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(form);
